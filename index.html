@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <meta name="theme-color" content="#20201f">
+    <meta name="description" content="จดหมายปีใหม่ เปิดพร้อมกันตอนเที่ยงคืน วันที่ 1 มกราคม 2027 ตามเวลากรุงเทพฯ">
+    <link rel="icon" href="./assets/wax-BzGH1sBF.webp">
+    <title>The Sealed Letter — New Year 2027</title>
+    <script type="module" crossorigin src="./assets/index-BTnS6pue.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-MwOi0921.css">
+  </head>
+  <body>
+    <svg class="cuts" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
+      <defs>
+        <clipPath id="flap" clipPathUnits="objectBoundingBox">
+          <path d="M0 .012Q0 0 .009 0H.991Q1 0 1 .012L.526 .589Q.5 .618 .474 .589Z"/>
+        </clipPath>
+        <clipPath id="sides" clipPathUnits="objectBoundingBox">
+          <path d="M0 .005L.5 .548 1 .005V1H0Z"/>
+        </clipPath>
+        <clipPath id="pocket" clipPathUnits="objectBoundingBox">
+          <path d="M0 1L.455 .446Q.5 .389 .545 .446L1 1Z"/>
+        </clipPath>
+      </defs>
+    </svg>
+    <main data-state="sealed">
+      <section id="desk" aria-label="จดหมายปีใหม่ 2027">
+        <canvas id="fireworks" aria-hidden="true" hidden></canvas>
+        <div class="envelope">
+          <div class="back stock" aria-hidden="true"></div>
+          <div class="lid" aria-hidden="true">
+            <div class="hinge">
+              <div class="outside stock"></div>
+              <div class="inside stock"></div>
+            </div>
+          </div>
+          <div class="front" aria-hidden="true">
+            <div class="sides stock"></div>
+            <div class="pocket-shadow"><div class="pocket stock"></div></div>
+            <div class="imprint">
+              <svg viewBox="0 0 60 28" id="sprig-mark">
+                <path d="M58 23Q27 25 3 4M38 22Q26 21 17 24M26 17Q18 13 16 6M48 23Q41 21 37 15M14 12L5 12"/>
+                <path d="M15 12Q3 10 1 1Q11 3 15 12ZM19 11Q14 7 15 1Q20 4 19 11ZM14 12Q8 16 2 12Q7 9 14 12ZM26 17Q16 21 9 17Q17 14 26 17ZM32 19Q23 15 24 6Q32 11 32 19ZM32 21Q23 27 14 25Q21 20 32 21ZM40 22Q32 17 34 11Q40 14 40 22ZM45 23Q40 28 31 27Q36 22 45 23Z"/>
+                <circle cx="45" cy="17" r="1.3"/>
+              </svg>
+              <span>2027</span>
+              <svg viewBox="0 0 60 28"><use href="#sprig-mark"/></svg>
+            </div>
+          </div>
+          <button id="seal" class="wax" type="button" aria-labelledby="prompt">
+            <img src="./assets/wax-BzGH1sBF.webp" alt="" width="480" height="480" fetchpriority="high" draggable="false">
+          </button>
+          <p id="prompt">แตะตราครั่งเพื่อเปิดจดหมาย</p>
+          <button id="motion-option" type="button" hidden>ลดการเคลื่อนไหว</button>
+          <noscript>กรุณาเปิดใช้งาน JavaScript เพื่อเปิดจดหมาย</noscript>
+        </div>
+        <section id="waiting" inert aria-label="นับถอยหลังสู่ปีใหม่">
+          <button id="return" type="button" aria-label="กลับไปที่ซองจดหมาย">
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <path d="M16 27V5M6.5 14.5 16 5l9.5 9.5"/>
+            </svg>
+          </button>
+          <h1 id="year" tabindex="-1" aria-label="2027"></h1>
+          <div id="details">
+            <div class="until">
+              <div id="countdown" role="timer" aria-label="เวลาที่เหลือก่อนเปิดจดหมาย">
+                <div><strong>00</strong><span>ชั่วโมง</span></div>
+                <div><strong>00</strong><span>นาที</span></div>
+                <div><strong>00</strong><span>วินาที</span></div>
+              </div>
+              <p>อีกนิดเดียว แล้วค่อยเปิดจดหมายด้วยกันนะ</p>
+            </div>
+            <button id="invitation" type="button" inert>
+              <img src="./assets/wax-BzGH1sBF.webp" alt="" width="480" height="480">
+              <span>ถึงเวลาแล้ว มาเปิดจดหมายด้วยกันนะ</span>
+            </button>
+          </div>
+        </section>
+      </section>
+      <p class="sr-only" role="status"></p>
+    </main>
+  </body>
+</html>
