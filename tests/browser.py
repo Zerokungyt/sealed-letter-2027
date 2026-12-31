@@ -56,7 +56,7 @@ def snap(page, name, full=False):
 
 
 def sealed(page, waiting=False):
-    assert not page.locator('.letter,.cats,.signature,audio,video').count()
+    assert not page.locator('.letter,.cats,.bouquet,.signature,audio,video').count()
     assert 'Happy New Year' not in page.locator('body').text_content()
     expect(page.locator('#fireworks')).to_be_hidden()
     expect(page.locator('#seal')).to_be_enabled()
@@ -95,6 +95,9 @@ def letter(page):
     }""")
     expect(page.locator('.cats')).to_be_visible()
     page.locator('.cats').evaluate('img => img.decode()')
+    bouquets = page.locator('.bouquet')
+    expect(bouquets).to_have_count(2)
+    bouquets.evaluate_all('images => Promise.all(images.map(img => img.decode()))')
     assert page.evaluate("""() => {
         const css = s => getComputedStyle(document.querySelector(s))
         return css('.front').filter.includes('blur(10px)') && css('.letter').filter === 'none'
@@ -138,7 +141,7 @@ def timing(browser):
     page.reload(wait_until='networkidle')
     sealed(page)
     assert timer(page) == ['00','00','01'] and page.evaluate('scrollY') == 0
-    assert not any('cats-' in url or '/letter-' in url for url in requests)
+    assert not any('cats-' in url or 'roses-' in url or '/letter-' in url for url in requests)
     page.locator('#motion-option').click()
     passed('Keyboard return, visibility catch-up, final millisecond locked and pre-midnight refresh')
     page.locator('#seal').click()
@@ -220,7 +223,10 @@ def sizes(browser):
         assert page.evaluate("""() => {
             const rect = s => document.querySelector(s).getBoundingClientRect()
             const sheet = rect('.letter'), cats = rect('.cats'), sig = rect('.signature')
+            const [left, right] = [...document.querySelectorAll('.bouquet')].map(img => img.getBoundingClientRect())
             return sheet.top >= 0 && sheet.bottom <= document.body.scrollHeight+1
+               && left.left > sheet.left && left.right <= cats.left+1 && left.bottom < sheet.bottom
+               && right.left > cats.right && right.right < sheet.right && right.bottom < sig.top
                && sig.bottom <= sheet.bottom && sig.right < sheet.right && cats.right < sig.left
                && [...document.querySelectorAll('.letter p')].every(p => {
                   const r = p.getBoundingClientRect(), face = p.parentElement.getBoundingClientRect()

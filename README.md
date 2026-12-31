@@ -54,7 +54,7 @@ To use Playwright's bundled Chromium, install it with `python -m playwright inst
 | `index.html`, `src/style.css` | SVG paper cuts, wax button, keyboard controls, typography and folded sheet |
 | `src/main.js`, `src/transition.js`, `src/reveal.js`, `src/fireworks.js` | Time gate, reversible envelope slide, synchronized CSS folds and short-lived canvas |
 | `src/outlines.js`, `src/year.js` | Original year shapes, layered SVG bevels and final-digit turn |
-| `src/letter.js`, `src/cats.webp` | Supplied Thai text, English signature and the two-cat illustration |
+| `src/letter.js`, `src/cats.webp`, `src/roses.svg` | Thai text, English signature and two cats flanked by red rose bouquets |
 | `artwork/` | Original stamp artwork, offline lighting and paper generator, illustration provenance |
 
 The seal is a relief rendered from an original SVG sprig. The cotton texture and seal are precomputed for phone performance. With the browser test dependencies installed, `python artwork/render.py` regenerates both WebPs locally. The [artwork notes](artwork/README.md) include the final image-generation prompt for the cats. No image of a complete envelope is used.

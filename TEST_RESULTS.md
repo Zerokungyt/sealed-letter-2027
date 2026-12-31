@@ -21,6 +21,8 @@
 
 ## Browser evidence
 
+The rose update was checked in Chrome at 320 × 568, 390 × 844, 844 × 390 and 1440 × 900. Both bouquets decoded after the midnight gesture, framing the cats and clearing the signature. The check covered both a fresh page and a countdown using the previous entry script.
+
 Four live Chrome recordings in the QA archive show the two journeys on desktop and emulated phone. The before-midnight clips include the complete reverse. The after-midnight clips start with a fresh seal press and continue through the fireworks to the final still letter. Chrome frame timestamps control playback. The recordings use the existing loopback rehearsal clock. The production gate was tested separately.
 
 The production animated runs used 1440 × 900 with a mouse and 390 × 844 with mobile touch and 2× pixel density. Separate replays held specific animation frames to capture the wax, hinge, pocket, extraction, year flip and unfolding. The live journeys ran without pausing. The screenshot archive also includes the invitation, fireworks, still letter, reduced motion and selected narrow, tablet and landscape views.
