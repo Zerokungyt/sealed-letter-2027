@@ -1,0 +1,365 @@
+@import '@fontsource/cormorant-garamond/latin-500.css';
+@import '@fontsource/noto-serif-thai/thai-400.css';
+@import '@fontsource/charm/thai-400.css';
+@import '@fontsource/charm/latin-400.css';
+@import '@fontsource/pinyon-script/latin-400.css';
+@import '@fontsource/mrs-saint-delafield/latin-400.css';
+
+:root {
+  color-scheme: dark;
+  --charcoal: #20201f;
+  --ivory: #f6f1e6;
+  --ink: #322821;
+  --gold: #ad8650;
+  --roman: 'Cormorant Garamond', Georgia, serif;
+  --script: 'Charm', cursive;
+  color: var(--ivory);
+  background: var(--charcoal);
+  font: 400 16px/1.5 'Noto Serif Thai', serif;
+  -webkit-font-smoothing: antialiased;
+}
+* { box-sizing: border-box; }
+body, h1, h2, p { margin: 0; }
+[hidden] { display: none !important; }
+button {
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  padding: 0;
+  touch-action: manipulation;
+}
+button:focus-visible { outline: 2px solid #e0c597; outline-offset: 7px; }
+[tabindex="-1"]:focus { outline: none; }
+.cuts, .sr-only { position: absolute; top: 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+main {
+  --rise: min(3.75svh, 36px);
+  --sheet: min(92vw, max(350px, 62svh), 620px);
+  overflow: clip;
+}
+#desk, #waiting {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: clip;
+}
+#desk { isolation: isolate; }
+#fireworks { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* Cut the envelope out of cotton stock, with a separate shadow at each fold. */
+.envelope {
+  position: relative;
+  top: calc(-1 * var(--rise));
+  width: min(87vw, 80svh, 720px);
+  aspect-ratio: 1.63;
+  container-type: inline-size;
+}
+.stock, .face {
+  background-color: var(--stock, var(--ivory));
+  background-image: url('./paper.webp');
+  background-size: 320px 320px;
+  background-blend-mode: luminosity;
+}
+.stock::before, .face::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: var(--stock, var(--ivory));
+  opacity: var(--finish, .72);
+  pointer-events: none;
+}
+.stock, .front, .lid, .hinge, .pocket-shadow {
+  position: absolute;
+  inset: 0;
+  border-radius: .42cqw;
+}
+.back {
+  --stock: #ded4bf;
+  z-index: 1;
+  box-shadow: inset 0 0 2cqw #49392042, 0 .24cqw .2cqw #b0a68f,
+    .4cqw .8cqw 1.2cqw #0006, 1.2cqw 3.1cqw 5.4cqw #0006;
+}
+.front { z-index: 3; pointer-events: none; }
+.sides {
+  --stock: #eee8da;
+  background-position: 83px 37px;
+  clip-path: url(#sides);
+}
+.sides::after {
+  content: '';
+  position: absolute;
+  inset: 0 50% 0 0;
+  background: #fff8e8;
+  opacity: .21;
+}
+.pocket-shadow {
+  filter: drop-shadow(-.08cqw -.14cqw .1cqw #56422c59) drop-shadow(0 -.3cqw .56cqw #69553229);
+}
+.pocket {
+  --stock: #f8f3e7;
+  background-position: 10px 95px;
+  clip-path: url(#pocket);
+}
+.lid { z-index: 4; perspective: 1800px; pointer-events: none; }
+.hinge { transform-origin: 50% 0; transform-style: preserve-3d; }
+.outside, .inside {
+  clip-path: url(#flap);
+  backface-visibility: hidden;
+}
+.outside { --stock: #fffbee; }
+.inside { --stock: #e7ddcb; transform: rotateY(180deg); }
+.lid {
+  filter: drop-shadow(.06cqw .27cqw .12cqw #48331d55)
+    drop-shadow(.32cqw .72cqw .7cqw #5c452e3d);
+}
+.imprint {
+  position: absolute;
+  top: 85%;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.35cqw;
+  color: var(--gold);
+  font: 500 4.7cqw/1 var(--roman);
+  letter-spacing: .38cqw;
+  text-shadow: 0 .13cqw #fffbec, 0 -.09cqw .08cqw #70502e70;
+  transform: translateY(-50%);
+}
+.imprint span { translate: .19cqw -.36cqw; }
+.imprint svg {
+  width: 7.7cqw;
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: .65;
+  filter: drop-shadow(0 .13cqw #fffbec);
+}
+.imprint svg:last-child { transform: scaleX(-1); }
+#seal {
+  position: absolute;
+  z-index: 5;
+  width: max(21.8%, 54px);
+  aspect-ratio: 1;
+  left: 50%;
+  top: 55%;
+  translate: -50% -50%;
+  border-radius: 50%;
+  outline-color: #922127;
+}
+.wax img, #invitation img {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  filter: drop-shadow(.06cqw .23cqw .15cqw #32140599)
+    drop-shadow(.42cqw .89cqw .66cqw #4f241a69);
+  transition: transform .37s cubic-bezier(.2,.7,.2,1);
+}
+@media (hover: hover) {
+  #seal:hover img, #invitation:hover img { transform: translateY(-2%) scale(1.04) rotate(-2deg); }
+  #return:hover { color: #ffe7bc; border-color: currentColor; }
+}
+#seal:active img { transform: scale(.97); }
+#prompt, noscript {
+  position: absolute;
+  inset: calc(100% + clamp(26px, 5.9svh, 58px)) 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .95em;
+  white-space: nowrap;
+  color: #e3d9c7;
+  letter-spacing: .025em;
+  font-size: clamp(14px, min(4.1vw, 2.05svh), 19px);
+  line-height: 1.8;
+}
+#prompt::before, #prompt::after {
+  content: '';
+  width: 1.8em;
+  border-top: 1px solid #b79b6a;
+  opacity: .74;
+}
+noscript { background: var(--charcoal); }
+#motion-option {
+  position: absolute;
+  top: calc(100% + clamp(26px, 5.9svh, 58px) + clamp(26px, 4svh, 36px));
+  left: 50%;
+  translate: -50% 0;
+  min-height: 44px;
+  padding: 0 12px;
+  font-size: 13px;
+  white-space: nowrap;
+  color: #cdb68b;
+  text-decoration: underline;
+  text-underline-offset: .35em;
+}
+main:not([data-state="sealed"]) #motion-option { display: none; }
+.reduced * { transition: none !important; }
+
+/* The same envelope conceals the gold year. Keep a strip of its flap
+   inside the frame, even on short or especially tall screens. */
+.envelope {
+  z-index: 1;
+  --lowered: translateY(calc(50dvh + var(--rise) + 50% - min(9svh, 28%)));
+}
+[data-state="waiting"] .envelope { transform: var(--lowered); }
+[data-state="waiting"] #prompt { opacity: 0; }
+#waiting {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  gap: clamp(28px, 6.4svh, 84px);
+  padding: 108px 0 58px;
+}
+:is([data-state="lowering"], [data-state="waiting"], [data-state="returning"]) #waiting {
+  visibility: visible;
+}
+/* Reserve the same space at midnight so the year stays still. */
+#details { display: grid; place-items: center; }
+#details > * { grid-area: 1 / 1; }
+#details > [inert] { opacity: 0; visibility: hidden; }
+/* Only cross the midnight boundary here. During the slide the shared
+   timeline controls the entire layer, including its last frame. */
+[data-state="waiting"] #details > * { transition: opacity .22s ease .22s; }
+[data-state="waiting"] #details > [inert] { transition: opacity .22s ease, visibility .22s; }
+#return {
+  position: absolute;
+  top: max(env(safe-area-inset-top), 6svh);
+  width: clamp(46px, 6.1svh, 56px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border: 1px solid #cdb68b99;
+  color: #e6d3ad;
+  border-radius: 50%;
+}
+#return svg { width: 54%; fill: none; stroke: currentColor; stroke-width: 1.35; }
+#year { width: min(82vw, 74svh, 650px); filter: drop-shadow(3px 9px 8px #0007); }
+.numerals { color: #e7c38c; display: flex; perspective: 500px; }
+.numerals > * { width: 25%; }
+.turn { position: relative; transform-style: preserve-3d; }
+.turn svg { position: absolute; inset: 0; backface-visibility: hidden; }
+.turn svg + svg { transform: rotateX(180deg); }
+.until, #invitation { display: grid; gap: clamp(23px, 5.5svh, 60px); justify-items: center; }
+#countdown {
+  font: 500 min(13vw, 8.8svh, 88px)/1 var(--roman);
+  display: flex;
+  text-align: center;
+  gap: .91em;
+}
+#countdown div { display: grid; justify-items: center; min-width: 1.12em; position: relative; }
+#countdown div + div::before { content: '·'; position: absolute; left: -.85em; top: .43em; font-size: .62em; color: #b89d70; }
+#countdown strong { font-weight: 500; font-variant-numeric: lining-nums tabular-nums; }
+#countdown span { font: 400 clamp(13px, 2svh, 19px)/1.6 'Noto Serif Thai', serif; color: #cfb788; margin-top: .5em; }
+#waiting p, #invitation { font: 400 clamp(16px, min(5.2vw, 3.15svh), 30px)/1.65 var(--script); }
+#invitation img { width: min(24vw, 13svh, 118px); }
+#invitation { gap: 1em; }
+@media (max-height: 510px) {
+  #waiting { padding: 60px 0 15px; gap: 4svh; }
+  #return { top: 12px; width: 44px; }
+  #motion-option { top: calc(100% + 6svh + 22px); }
+  .until { gap: 3.5svh; }
+  #year { width: 68svh; }
+  #countdown span { margin-top: .1em; }
+  #prompt { top: calc(100% + 6svh); font-size: 13px; }
+}
+
+/* The sheet is a sibling of the pocket so that it can clear the rim
+   before coming forward. Only the three envelope layers lose focus. */
+.letter {
+  width: var(--sheet);
+  aspect-ratio: 2 / 3;
+  position: absolute;
+  left: calc(50% - var(--sheet) / 2);
+  top: calc(50% + var(--rise) - .75 * var(--sheet));
+  z-index: 6;
+  container-type: inline-size;
+  color: var(--ink);
+  text-align: center;
+  perspective: 1800px;
+  --stock: #fffcf3;
+  --finish: .82;
+}
+.fold, .face {
+  position: absolute;
+  width: 100%;
+  height: 33.36%;
+}
+.fold { transform-style: preserve-3d; }
+.upper { top: 0; z-index: 2; transform-origin: 50% 100%; }
+.lower { bottom: 0; transform-origin: 50% 0; }
+.face {
+  font: 400 5.28cqw/8.1cqw var(--script);
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  backface-visibility: hidden;
+  background-position: 0 0;
+}
+.fold .face { inset: 0; height: 100%; }
+.face > * { position: relative; }
+.verso {
+  transform: rotateX(180deg);
+  --stock: #f5f0e4;
+  box-shadow: .3cqw 1.1cqw 1.8cqw #34231938;
+}
+.verso .numerals { width: 26%; color: #cfab71; }
+.upper .recto { gap: 3.6cqw; }
+.letter h2 {
+  font: 400 9.9cqw/1.25 'Pinyon Script', cursive;
+  margin-top: 2cqw;
+  color: #732425;
+  transform: rotate(-1.5deg);
+}
+.middle {
+  top: 33.32%;
+  gap: 3.5cqw;
+  z-index: 1;
+  --stock: #fdfaf0;
+  background-position: 0 -50cqw;
+}
+.middle::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: 0 -.18cqw .2cqw #60452a1f, 0 .22cqw .25cqw #60452a22,
+    inset 0 .24cqw .4cqw #fffbed, inset 0 1.7cqw 2.4cqw -.9cqw #533f2609;
+}
+.lower .recto {
+  background-position: 0 -100cqw;
+  align-content: start;
+  padding-top: 3.2cqw;
+  gap: 2cqw;
+}
+.lower p { font-size: 5.95cqw; }
+.cats { width: 42cqw; height: auto; margin-right: 13cqw; mix-blend-mode: multiply; }
+.lower .signature {
+  position: absolute;
+  bottom: 5.2cqw;
+  right: 5.5cqw;
+  color: #27211c;
+  rotate: -9deg;
+  font: 400 8.9cqw/1 'Mrs Saint Delafield', cursive;
+  white-space: nowrap;
+}
+[data-state="open"] #desk { min-height: max(100dvh, calc(1.5 * var(--sheet) + 36px)); }
+[data-state="open"] .fold { transform-style: flat; }
+[data-state="open"] .face { backface-visibility: visible; }
+[data-state="open"] .letter { perspective: none; box-shadow: 1cqw 2cqw 5cqw #0006, 0 .2cqw .5cqw #0004; }
+[data-state="open"] :is(.lid,.back,.front) {
+  filter: blur(10px);
+  transform: translateY(43%);
+  opacity: .24;
+}
+[data-state="open"] .hinge { transform: rotateX(180deg); }
+[data-state="open"] .lid { z-index: 0; }
+[data-state="open"] :is(#seal, #prompt, .verso) { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}

@@ -1,0 +1,83 @@
+{
+  "chrome": "159.0.8154.113",
+  "passed": [
+    "Production excludes the QA clock, ignores the query and shows total hours in Los Angeles",
+    "Keyboard return, visibility catch-up, final millisecond locked and pre-midnight refresh",
+    "Exact midnight, stale action recheck, keyboard opening, instant reduced motion and no fireworks",
+    "No persisted unlock before midnight, fresh sealed visit 140 days later, direct seal opening",
+    "14 layouts in Tokyo, four-digit hours, seal size, reading bounds and signature clearance",
+    "Bangkok production visit, clock rollback during return and direct seal press at midnight",
+    "Full seal transitions run by default on a reduced-motion device with a separate motion control",
+    "Ten-second rehearsal waits for the first tap, continues on return, resets on reload",
+    "After-midnight rehearsal and switching to reduced motion during lift",
+    "Illustration transparency, Persian coat, Siamese chest and blue eyes",
+    "desktop original envelope slides 900 ms, year rises, staggered fades reverse, no scroll or navigation",
+    "desktop live countdown switches in place to midnight invitation",
+    "desktop rapid presses, seal release, hinged flap, spring, year turn and two rotating paper folds",
+    "desktop Thai lines, loaded handwriting, signed cat print, sharp foreground and fireworks behind it with cleanup",
+    "phone original envelope slides 900 ms, year rises, staggered fades reverse, no scroll or navigation",
+    "phone live countdown switches in place to midnight invitation",
+    "phone rapid presses, seal release, hinged flap, spring, year turn and two rotating paper folds",
+    "phone Thai lines, loaded handwriting, signed cat print, sharp foreground and fireworks behind it with cleanup",
+    "No console, script or HTTP errors and no third-party requests"
+  ],
+  "errors": [],
+  "sizes": [
+    [
+      320,
+      568
+    ],
+    [
+      360,
+      640
+    ],
+    [
+      375,
+      667
+    ],
+    [
+      390,
+      844
+    ],
+    [
+      430,
+      932
+    ],
+    [
+      768,
+      1024
+    ],
+    [
+      568,
+      320
+    ],
+    [
+      844,
+      390
+    ],
+    [
+      930,
+      520
+    ],
+    [
+      1024,
+      768
+    ],
+    [
+      1280,
+      640
+    ],
+    [
+      1366,
+      768
+    ],
+    [
+      1440,
+      900
+    ],
+    [
+      1920,
+      1080
+    ]
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "name": "midnight-cinema-2027",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --strictPort",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --strictPort",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "@fontsource/charm": "6.0.2",
+    "@fontsource/cormorant-garamond": "6.0.2",
+    "@fontsource/mrs-saint-delafield": "6.0.0",
+    "@fontsource/noto-serif-thai": "6.0.1",
+    "@fontsource/pinyon-script": "6.0.2"
+  },
+  "devDependencies": {
+    "vite": "8.4.6"
+  }
+}
